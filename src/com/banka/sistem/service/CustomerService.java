@@ -1,5 +1,6 @@
 package com.banka.sistem.service;
 
+import com.banka.sistem.exception.AccountNotFoundException;
 import com.banka.sistem.exception.InvalidAccountOperationException;
 import com.banka.sistem.model.Customer;
 import com.banka.sistem.repository.Repository;
@@ -23,7 +24,7 @@ public class CustomerService {
         }
         return customerRepository.save(customer);
     }
-
+/* ilk hali
     public Customer findById(String customerId) {
         if (customerId == null || customerId.isBlank()) {
             throw new InvalidAccountOperationException("Musteri ID bos olamaz.");
@@ -31,6 +32,18 @@ public class CustomerService {
         return customerRepository.findById(customerId)
                 .orElseThrow(() -> new InvalidAccountOperationException(
                         "Musteri bulunamadi: " + customerId
+                ));
+    }*/
+    
+    //yeni version
+    public Customer findById(String customerId) {
+        if (customerId == null || customerId.isBlank()) {
+            throw new InvalidAccountOperationException("Musteri ID bos olamaz.");
+        }
+        String normalizedId = customerId.trim();
+        return customerRepository.findById(normalizedId)
+                .orElseThrow(() -> new AccountNotFoundException(
+                        "Musteri bulunamadi: " + normalizedId
                 ));
     }
 

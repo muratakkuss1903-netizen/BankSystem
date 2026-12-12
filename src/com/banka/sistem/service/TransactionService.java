@@ -28,31 +28,27 @@ public class TransactionService {
 
     public TransactionRecord deposit(String accountNumber, double amount, String description) {
         accountService.deposit(accountNumber, amount);
-        Account updated = accountService.getAccountOrThrow(accountNumber);
-
-        TransactionRecord record = new TransactionRecord(
-                nextTransactionId(),
-                accountNumber,
-                TransactionType.DEPOSIT,
-                BigDecimal.valueOf(amount),
-                BigDecimal.valueOf(updated.getBalance()),
-                LocalDateTime.now(),
-                description
-        );
-        return transactionHistory.save(record);
+        return recordTransaction(accountNumber, TransactionType.DEPOSIT, amount, LocalDateTime.now(), description);
     }
 
     public TransactionRecord withdraw(String accountNumber, double amount, String description) {
         accountService.withdraw(accountNumber, amount);
+        return recordTransaction(accountNumber, TransactionType.WITHDRAWAL, amount, LocalDateTime.now(), description);
+    }
+    private TransactionRecord recordTransaction(
+            String accountNumber,
+            TransactionType type,
+            double amount,
+            LocalDateTime timestamp,
+            String description) {
         Account updated = accountService.getAccountOrThrow(accountNumber);
-
         TransactionRecord record = new TransactionRecord(
                 nextTransactionId(),
                 accountNumber,
-                TransactionType.WITHDRAWAL,
+                type,
                 BigDecimal.valueOf(amount),
                 BigDecimal.valueOf(updated.getBalance()),
-                LocalDateTime.now(),
+                timestamp,
                 description
         );
         return transactionHistory.save(record);

@@ -1,0 +1,11 @@
+=== ISLEM OZETI RAPORU ===
+Toplam Islem Sayisi: 8
+----------------------------
+TransactionRecord[transactionId=TX-01, accountNumber=TR01-2001, type=DEPOSIT, amount=1000.0, balanceAfter=10000.0, timestamp=2026-11-29T10:15, description=Ek birikim]
+TransactionRecord[transactionId=TX-02, accountNumber=TR01-1002, type=WITHDRAWAL, amount=700.0, balanceAfter=3500.0, timestamp=2026-11-29T11:40, description=Market harcamasi]
+TransactionRecord[transactionId=TX-03, accountNumber=TR01-1001, type=DEPOSIT, amount=250.0, balanceAfter=1750.0, timestamp=2026-11-29T12:05, description=Iade]
+TransactionRecord[transactionId=TX-1001, accountNumber=TR01-1001, type=DEPOSIT, amount=250.0, balanceAfter=2000.0, timestamp=2026-12-12T16:08:25.858908100, description=Ek bakiye]
+TransactionRecord[transactionId=TX-1002, accountNumber=TR01-1002, type=WITHDRAWAL, amount=300.0, balanceAfter=3200.0, timestamp=2026-12-12T16:08:25.858908100, description=Nakit cekim]
+TransactionRecord[transactionId=TX-1003, accountNumber=TR01-1001, type=TRANSFER_OUT, amount=500.0, balanceAfter=1500.0, timestamp=2026-12-12T16:08:25.858908100, description=Transfer -> TR01-2001: Birikim aktarimi]
+TransactionRecord[transactionId=TX-1004, accountNumber=TR01-2001, type=TRANSFER_IN, amount=500.0, balanceAfter=10500.0, timestamp=2026-12-12T16:08:25.858908100, description=Transfer <- TR01-1001: Birikim aktarimi]
+TransactionRecord[transactionId=TX-1005, accountNumber=TR01-1001, type=WITHDRAWAL, amount=50.0, balanceAfter=1450.0, timestamp=2026-12-12T16:08:25.870910300, description=Guvenli cekim testi]

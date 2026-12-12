@@ -76,6 +76,8 @@ public class TransactionHistory implements Repository<TransactionRecord, String>
         return recentTransactions.peekFirst();
     }
 
+    
+    /* ilk version
     public List<TransactionRecord> getRecentTransactions(int limit) {
         if (limit < 0) {
             throw new InvalidAccountOperationException("Limit negatif olamaz.");
@@ -97,6 +99,23 @@ public class TransactionHistory implements Repository<TransactionRecord, String>
         sorted.sort(Comparator.comparing(TransactionRecord::timestamp)
                 .thenComparing(TransactionRecord::transactionId));
         return Collections.unmodifiableList(sorted);
+    }*/
+    
+    //yeni version
+    public List<TransactionRecord> getRecentTransactions(int limit) {
+        if (limit < 0) {
+            throw new InvalidAccountOperationException("Limit negatif olamaz.");
+        }
+        return recentTransactions.stream()
+                .limit(limit)
+                .toList();
+    }
+
+    public List<TransactionRecord> findAllSortedByTimestamp() {
+        return allTransactions.stream()
+                .sorted(Comparator.comparing(TransactionRecord::timestamp)
+                        .thenComparing(TransactionRecord::transactionId))
+                .toList();
     }
 
     private void replaceInList(String txId, TransactionRecord updated) {

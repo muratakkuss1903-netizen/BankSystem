@@ -47,6 +47,7 @@ public class InMemoryCustomerRepository implements Repository<Customer, String> 
         return Collections.unmodifiableList(new ArrayList<>(orderedCustomers));
     }
 
+    /* ilk version
  // Ada gore (A -> Z) siralama
     public List<Customer> findAllSortedByName() {
         List<Customer> copy = new ArrayList<>(orderedCustomers);
@@ -61,7 +62,24 @@ public class InMemoryCustomerRepository implements Repository<Customer, String> 
         copy.sort(Comparator.comparing(Customer::registeredAt)
                 .thenComparing(Customer::customerId));
         return Collections.unmodifiableList(copy);
+    }*/
+    
+ // Ada gore (A -> Z) siralama
+    public List<Customer> findAllSortedByName() {
+        return orderedCustomers.stream()
+                .sorted(Comparator.comparing(Customer::fullName, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(Customer::customerId))
+                .toList();
     }
+
+    // Kayit tarihine gore siralama (en eski -> en yeni)
+    public List<Customer> findAllSortedByRegisteredAt() {
+        return orderedCustomers.stream()
+                .sorted(Comparator.comparing(Customer::registeredAt)
+                        .thenComparing(Customer::customerId))
+                .toList();
+    }
+    
     @Override
     public boolean existsById(String customerId) {
         return customerId != null && !customerId.isBlank() && customersById.containsKey(customerId);

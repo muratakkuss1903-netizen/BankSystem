@@ -12,5 +12,7 @@ public record TransactionRecord
         String description
 		) 
 {
-
+	public String shortSummary() {
+	    return transactionId + " [" + type + "] " + accountNumber + " -> " + amount + " (Bakiye: " + balanceAfter + ")";
+	}
 }

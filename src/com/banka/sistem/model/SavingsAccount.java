@@ -51,10 +51,11 @@ public class SavingsAccount extends Account implements InterestBearing {
 	@Override
 	public void applyMonthlyInterest() {
 		validateActiveAccount();
-        double interest = calculateMonthlyInterest();
-        if (interest > 0) {
-            deposit(interest);
-        }
+		double interest = calculateMonthlyInterest();
+		double roundedInterest = Math.round(interest * 100.0) / 100.0;
+		if (roundedInterest > 0) {
+			deposit(roundedInterest);
+		}
         
        
 		

@@ -46,6 +46,8 @@ public class InMemoryAccountRepository implements Repository<Account, String> {
     public List<Account> findAll() {
         return Collections.unmodifiableList(new ArrayList<>(orderedAccounts));
     }
+    
+    /* ilk version
  // Bakiyeye gore buyukten kucuge siralama
     public List<Account> findAllSortedByBalanceDesc() {
         List<Account> copy = new ArrayList<>(orderedAccounts);
@@ -61,6 +63,23 @@ public class InMemoryAccountRepository implements Repository<Account, String> {
         copy.sort(Comparator.comparing(Account::getOwnerName, String.CASE_INSENSITIVE_ORDER)
                 .thenComparing(Account::getAccountNumber));
         return Collections.unmodifiableList(copy);
+    }*/
+    
+ // Bakiyeye gore buyukten kucuge siralama
+    public List<Account> findAllSortedByBalanceDesc() {
+        return orderedAccounts.stream()
+                .sorted(Comparator.comparingDouble(Account::getBalance)
+                        .reversed()
+                        .thenComparing(Account::getAccountNumber))
+                .toList();
+    }
+
+    // Hesap sahibinin adina gore (A -> Z) siralama
+    public List<Account> findAllSortedByOwnerName() {
+        return orderedAccounts.stream()
+                .sorted(Comparator.comparing(Account::getOwnerName, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(Account::getAccountNumber))
+                .toList();
     }
     
     @Override
